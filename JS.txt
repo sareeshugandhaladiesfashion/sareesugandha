@@ -1,0 +1,71 @@
+// Carousel
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const prevButton = document.querySelector('.arrow-left');
+const nextButton = document.querySelector('.arrow-right');
+const dotsContainer = document.querySelector('.carousel-dots');
+let index = 0;
+
+// Create dots
+slides.forEach((_,i)=>{
+  const dot = document.createElement('span');
+  dot.classList.add('dot');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click', ()=>{index=i;moveSlide();});
+  dotsContainer.appendChild(dot);
+});
+const dots = Array.from(dotsContainer.children);
+
+function moveSlide(){
+  track.style.transform = `translateX(-${index*(slides[0].getBoundingClientRect().width+20)}px)`;
+  dots.forEach(dot=>dot.classList.remove('active'));
+  dots[index].classList.add('active');
+}
+
+nextButton.addEventListener('click', ()=>{index=(index+1)%slides.length;moveSlide();});
+prevButton.addEventListener('click', ()=>{index=(index-1+slides.length)%slides.length;moveSlide();});
+setInterval(()=>{index=(index+1)%slides.length;moveSlide();},3000);
+
+// Cart
+const cart=[];
+const addButtons=document.querySelectorAll('.add-cart');
+const cartPopup=document.getElementById('cart-popup');
+const cartItems=document.getElementById('cart-items');
+const totalPrice=document.getElementById('total-price');
+const closeCart=document.getElementById('close-cart');
+
+addButtons.forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const card=btn.closest('.product-card');
+    const name=card.querySelector('h3').innerText;
+    const price=card.querySelector('p').innerText.replace('৳','');
+    cart.push({name,price:Number(price)});
+    updateCart();
+  });
+});
+
+function updateCart(){
+  cartItems.innerHTML='';
+  let total=0;
+  cart.forEach(item=>{
+    const li=document.createElement('li');
+    li.innerText=`${item.name} - ৳${item.price}`;
+    cartItems.appendChild(li);
+    total+=item.price;
+  });
+  totalPrice.innerText=`Total: ৳${total}`;
+  cartPopup.style.display='block';
+}
+closeCart.addEventListener('click', ()=>{cartPopup.style.display='none';});
+
+// WhatsApp
+const whatsappButtons = document.querySelectorAll('.product-card .btn:last-of-type');
+whatsappButtons.forEach(btn => {
+  btn.addEventListener('click', e=>{
+    e.preventDefault();
+    const card = btn.closest('.product-card');
+    const name = card.querySelector('h3').innerText;
+    window.open(`https://wa.me/01765268365?text=I want to order: ${name}`,'_blank');
+  });
+});

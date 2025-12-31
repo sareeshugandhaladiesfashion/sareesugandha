@@ -1,0 +1,71 @@
+<header>
+  <div class="logo">Saree Sugandha</div>
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Saree</a></li>
+      <li><a href="#">Three Piece</a></li>
+      <li><a href="#">Ladies Dress</a></li>
+      <li><a href="#">Kids</a></li>
+      <li><a href="#">Western</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Elegant attire for every occasion</h1>
+    <p>Premium collection of modern and traditional outfits for women and kids.</p>
+    <a href="https://wa.me/01765268365" class="cta-button">Order via WhatsApp</a>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>Our Gallery</h2>
+  <div class="carousel-container">
+    <button class="arrow arrow-left">&#10094;</button>
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="https://i.ibb.co/6rD7kGd/saree.jpg" alt="Saree"></div>
+      <div class="carousel-slide"><img src="https://i.ibb.co/6YZQZfB/threepiece.jpg" alt="Three Piece"></div>
+      <div class="carousel-slide"><img src="https://i.ibb.co/9nYgQyk/ladiesdress.jpg" alt="Ladies Dress"></div>
+      <div class="carousel-slide"><img src="https://i.ibb.co/qpvK3tY/ready.jpg" alt="Ready"></div>
+      <div class="carousel-slide"><img src="https://i.ibb.co/4VsR16Z/unready.jpg" alt="Unready"></div>
+      <div class="carousel-slide"><img src="https://i.ibb.co/wdZgfjR/child.jpg" alt="Child"></div>
+    </div>
+    <button class="arrow arrow-right">&#10095;</button>
+    <div class="carousel-dots"></div>
+  </div>
+</section>
+
+<section class="new-arrivals">
+  <h2>New Arrivals</h2>
+  <div class="products">
+    <div class="product-card">
+      <img src="https://i.ibb.co/K0n9Gpq/bridal.jpg" alt="Bridal Katan Saree">
+      <h3>Bridal Katan Saree</h3>
+      <p>৳4,500</p>
+      <a href="#" class="btn add-cart">Add to Cart</a>
+      <a href="https://wa.me/01765268365" class="btn">Order via WhatsApp</a>
+    </div>
+    <div class="product-card">
+      <img src="https://i.ibb.co/9v9B4Lx/embroidered.jpg" alt="Embroidered Three Piece">
+      <h3>Embroidered Three Piece</h3>
+      <p>৳2,200</p>
+      <a href="#" class="btn add-cart">Add to Cart</a>
+      <a href="https://wa.me/01765268365" class="btn">Order via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div id="cart-popup">
+  <h4>Cart Items</h4>
+  <ul id="cart-items"></ul>
+  <p id="total-price"></p>
+  <button id="close-cart">Close</button>
+</div>
+
+<footer>
+  <p>Visit Us: Shop No. 20, Uttara, Dhaka | Call: 01765268365</p>
+  <p>Follow Us: <a href="#">Facebook</a> | <a href="#">Twitter</a></p>
+</footer>
